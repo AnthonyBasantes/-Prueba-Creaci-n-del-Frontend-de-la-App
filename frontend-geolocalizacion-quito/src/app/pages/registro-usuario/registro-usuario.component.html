@@ -1,0 +1,191 @@
+<section class="contenedor-pagina">
+
+  <div class="encabezado-pagina">
+    <span class="metodo-post">POST</span>
+
+    <h1 class="titulo-pagina">
+      Registrar usuario
+    </h1>
+
+    <p class="subtitulo-pagina">
+      El formulario envía la información al endpoint
+      <code>/api/usuarios</code>.
+    </p>
+  </div>
+
+  <div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+      <article class="card tarjeta-principal">
+        <div class="card-body p-4 p-md-5">
+
+          <div
+            *ngIf="mensajeExito"
+            class="alert alert-success"
+          >
+            {{ mensajeExito }}
+          </div>
+
+          <div
+            *ngIf="mensajeError"
+            class="alert alert-danger"
+          >
+            {{ mensajeError }}
+          </div>
+
+          <form
+            #usuarioForm="ngForm"
+            (ngSubmit)="registrar(usuarioForm)"
+            novalidate
+          >
+
+            <div class="mb-4">
+              <label
+                for="nombre"
+                class="form-label"
+              >
+                Nombre completo
+              </label>
+
+              <input
+                id="nombre"
+                type="text"
+                name="nombre"
+                class="form-control form-control-lg"
+                [(ngModel)]="usuario.nombre"
+                required
+                minlength="3"
+                placeholder="Ejemplo: María Andrade"
+                #nombre="ngModel"
+              >
+
+              <div
+                *ngIf="nombre.invalid && nombre.touched"
+                class="text-danger mt-1"
+              >
+                El nombre debe contener al menos 3 caracteres.
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label
+                for="correo"
+                class="form-label"
+              >
+                Correo electrónico
+              </label>
+
+              <input
+                id="correo"
+                type="email"
+                name="correo"
+                class="form-control form-control-lg"
+                [(ngModel)]="usuario.correo"
+                required
+                email
+                placeholder="usuario@correo.com"
+                #correo="ngModel"
+              >
+
+              <div
+                *ngIf="correo.invalid && correo.touched"
+                class="text-danger mt-1"
+              >
+                Ingrese un correo electrónico válido.
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label
+                for="password"
+                class="form-label"
+              >
+                Contraseña
+              </label>
+
+              <input
+                id="password"
+                type="password"
+                name="password"
+                class="form-control form-control-lg"
+                [(ngModel)]="usuario.password"
+                required
+                minlength="6"
+                placeholder="Mínimo 6 caracteres"
+                #password="ngModel"
+              >
+
+              <div
+                *ngIf="password.invalid && password.touched"
+                class="text-danger mt-1"
+              >
+                La contraseña debe contener al menos
+                6 caracteres.
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label
+                for="rol"
+                class="form-label"
+              >
+                Rol del usuario
+              </label>
+
+              <select
+                id="rol"
+                name="rol"
+                class="form-select form-select-lg"
+                [(ngModel)]="usuario.rol"
+                required
+              >
+                <option value="persona">
+                  Persona
+                </option>
+
+                <option value="admin">
+                  Administrador
+                </option>
+              </select>
+            </div>
+
+            <div class="form-check mb-4">
+              <input
+                id="activo"
+                type="checkbox"
+                name="activo"
+                class="form-check-input"
+                [(ngModel)]="usuario.activo"
+              >
+
+              <label
+                for="activo"
+                class="form-check-label"
+              >
+                Usuario activo
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-lg w-100"
+              [disabled]="guardando"
+            >
+              {{
+                guardando
+                  ? 'Registrando...'
+                  : 'Registrar usuario'
+              }}
+            </button>
+
+          </form>
+
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>

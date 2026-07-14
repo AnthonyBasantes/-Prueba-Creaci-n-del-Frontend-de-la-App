@@ -1,0 +1,136 @@
+<section class="contenedor-pagina">
+
+  <div class="encabezado-mapa">
+    <span>Organización de pantallas</span>
+
+    <h1 class="titulo-pagina">
+      Mapa del sitio
+    </h1>
+
+    <p class="subtitulo-pagina">
+      Representación de la navegación y de los métodos HTTP
+      utilizados en la aplicación.
+    </p>
+  </div>
+
+  <div class="mapa-navegacion">
+
+    <article class="nodo nodo-inicio">
+      <strong>Inicio</strong>
+      <span>Presentación de la aplicación</span>
+    </article>
+
+    <div class="linea-vertical"></div>
+
+    <div class="ramas">
+
+      <article class="nodo">
+        <span class="metodo post">
+          POST
+        </span>
+
+        <strong>Registrar usuario</strong>
+
+        <code>/api/usuarios</code>
+
+        <p>
+          Envía un objeto JSON con nombre, correo,
+          contraseña, rol y estado.
+        </p>
+      </article>
+
+      <article class="nodo">
+        <span class="metodo get">
+          GET
+        </span>
+
+        <strong>Reporte de usuarios</strong>
+
+        <code>/api/usuarios</code>
+
+        <p>
+          Consulta los usuarios y los muestra mediante una
+          tabla y la sentencia ngFor.
+        </p>
+      </article>
+
+      <article class="nodo">
+        <span class="metodo mapa">
+          MAPA
+        </span>
+
+        <strong>Mapa del sitio</strong>
+
+        <code>/mapa-sitio</code>
+
+        <p>
+          Documenta la organización de las pantallas.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+  <article class="documentacion-endpoint">
+    <h2>
+      Documentación implementada
+    </h2>
+
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Método</th>
+            <th>Dirección</th>
+            <th>Pantalla</th>
+            <th>Resultado</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>
+              <span class="metodo get">
+                GET
+              </span>
+            </td>
+
+            <td>
+              <code>/api/usuarios</code>
+            </td>
+
+            <td>
+              Reporte de usuarios
+            </td>
+
+            <td>
+              Devuelve un JSON con los usuarios registrados.
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="metodo post">
+                POST
+              </span>
+            </td>
+
+            <td>
+              <code>/api/usuarios</code>
+            </td>
+
+            <td>
+              Registro de usuarios
+            </td>
+
+            <td>
+              Registra un nuevo usuario en MongoDB.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+</section>

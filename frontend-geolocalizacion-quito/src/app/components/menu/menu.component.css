@@ -1,0 +1,78 @@
+.barra-superior {
+  background: linear-gradient(135deg, #102a43, #1976d2);
+  box-shadow: 0 4px 15px rgba(16, 42, 67, 0.22);
+}
+
+.contenido-menu {
+  width: min(1180px, 92%);
+  min-height: 82px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.marca-icono {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: white;
+  color: #12355b;
+  font-weight: 800;
+}
+
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+}
+
+.marca-texto strong {
+  font-size: 18px;
+}
+
+.marca-texto small {
+  margin-top: 2px;
+  opacity: 0.78;
+}
+
+.navegacion {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.navegacion a {
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: white;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.navegacion a:hover,
+.navegacion a.activo {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 760px) {
+  .contenido-menu {
+    padding: 16px 0;
+    flex-direction: column;
+  }
+
+  .navegacion {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

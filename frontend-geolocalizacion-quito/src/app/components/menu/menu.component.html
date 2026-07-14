@@ -1,0 +1,45 @@
+<header class="barra-superior">
+  <div class="contenido-menu">
+
+    <a routerLink="/" class="marca">
+      <span class="marca-icono">GQ</span>
+
+      <span class="marca-texto">
+        <strong>Geolocalización Quito</strong>
+        <small>Gestión de usuarios</small>
+      </span>
+    </a>
+
+    <nav class="navegacion">
+      <a
+        routerLink="/"
+        routerLinkActive="activo"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Inicio
+      </a>
+
+      <a
+        routerLink="/registro"
+        routerLinkActive="activo"
+      >
+        Registrar
+      </a>
+
+      <a
+        routerLink="/reporte"
+        routerLinkActive="activo"
+      >
+        Reporte
+      </a>
+
+      <a
+        routerLink="/mapa-sitio"
+        routerLinkActive="activo"
+      >
+        Mapa del sitio
+      </a>
+    </nav>
+
+  </div>
+</header>
