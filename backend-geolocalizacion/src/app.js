@@ -1,0 +1,16 @@
+const express = require("express");
+const cors = require("cors");
+const usuarioRoutes = require("./routes/usuarioRoutes");
+const ubicacionRoutes = require("./routes/ubicacionRoutes");
+const alertaRoutes = require("./routes/alertaRoutes");
+const errorHandler = require("./middlewares/errorHandler");
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.get("/", (req,res)=>res.status(200).json({nombre:"API de geolocalización de Quito",estado:"activa",endpoints:["/api/usuarios","/api/ubicaciones","/api/alertas"]}));
+app.use("/api/usuarios", usuarioRoutes);
+app.use("/api/ubicaciones", ubicacionRoutes);
+app.use("/api/alertas", alertaRoutes);
+app.use((req,res)=>res.status(404).json({mensaje:"Ruta no encontrada"}));
+app.use(errorHandler);
+module.exports = app;

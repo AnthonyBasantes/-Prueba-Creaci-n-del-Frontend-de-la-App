@@ -1,0 +1,14 @@
+@startuml
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+Person(persona,"Usuario persona","Comparte y consulta ubicaciones; genera alertas")
+Person(admin,"Administrador","Gestiona usuarios y supervisa el sistema")
+System_Boundary(s,"Sistema de geolocalización") {
+ Container(cliente,"Cliente HTTP / aplicación web","Postman o navegador","Consume la API REST")
+ Container(api,"Backend API REST","Node.js y Express","Procesa usuarios, ubicaciones y alertas")
+ ContainerDb(db,"MongoDB","Base de datos NoSQL","Almacena usuarios, ubicaciones y alertas")
+}
+Rel(persona,cliente,"Utiliza")
+Rel(admin,cliente,"Administra mediante")
+Rel(cliente,api,"Solicitudes JSON","HTTP/HTTPS")
+Rel(api,db,"Lee y escribe","Mongoose")
+@enduml
